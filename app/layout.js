@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <div className="container my-4 lg:my-8">{children}</div>
       </body>
+      <div id="modal-root-content"></div>
     </html>
   );
 }
