@@ -1,11 +1,16 @@
-import { getDictionaries } from "./dictionaries";
+import PhotoList from "../component/PhotoList";
+// import { getDictionaries } from "./dictionaries";
 
-export default async function Home({ params: { lang } }) {
-  const dict = await getDictionaries(lang);
+export default async function Home() {
+  // const dict = await getDictionaries(lang);
+  // console.log(process.env.BASE_API_URL);
+  const response = await fetch(`${process.env.BASE_API_URL}/photos/`);
+
+  const photos = await response.json();
+  console.log("data: ", photos);
   return (
     <div>
-      <h1>Photo Feed</h1>
-      <h3>{dict.followers}</h3>
+      <PhotoList photos={photos} />
     </div>
   );
 }
